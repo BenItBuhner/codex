@@ -209,6 +209,7 @@ jobs:
           name: python-sdk-package
           path: dist/python-sdk/*
           if-no-files-found: error
+          retention-days: 1
 
   publish-python-sdk:
     name: publish-python-sdk

@@ -296,6 +296,7 @@ jobs:
         with:
           name: v8-canary-${{ needs.metadata.outputs.v8_version }}-${{ matrix.variant }}-${{ matrix.target }}
           path: dist/${{ matrix.target }}/*
+          retention-days: 1
 
       - name: Check for a clean worktree
         if: always() && !cancelled()
@@ -441,6 +442,7 @@ jobs:
         with:
           name: v8-canary-${{ needs.metadata.outputs.v8_version }}-ptrcomp-sandbox-${{ matrix.target }}
           path: dist/${{ matrix.target }}/*
+          retention-days: 1
 
       - name: Check for a clean worktree
         if: always() && !cancelled()
