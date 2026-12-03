@@ -111,3 +111,4 @@ jobs:
         with:
           name: argument-comment-lint-${{ matrix.target }}
           path: dist/argument-comment-lint/${{ matrix.target }}/*
+          retention-days: 1

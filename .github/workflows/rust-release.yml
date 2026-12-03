@@ -261,6 +261,7 @@ jobs:
           name: cargo-timings-rust-release-${{ matrix.target }}-${{ matrix.bundle }}
           path: codex-rs/target/**/cargo-timings/cargo-timing.html
           if-no-files-found: warn
+          retention-days: 1
 
       - name: Build symbols archive and strip binaries
         shell: bash
@@ -287,6 +288,7 @@ jobs:
           name: ${{ matrix.artifact_name }}-symbols
           path: codex-rs/symbols-dist/${{ matrix.artifact_name }}/*
           if-no-files-found: error
+          retention-days: 1
 
       - if: ${{ runner.os == 'macOS' }}
         name: Stage unsigned macOS artifacts
@@ -320,6 +322,7 @@ jobs:
           name: ${{ matrix.artifact_name }}-unsigned
           path: codex-rs/unsigned-dist/${{ matrix.target }}/*
           if-no-files-found: error
+          retention-days: 1
 
       - if: ${{ contains(matrix.target, 'linux') }}
         name: Cosign Linux artifacts
@@ -427,6 +430,7 @@ jobs:
           name: python-runtime-wheel-${{ matrix.target }}
           path: python-runtime-dist/${{ matrix.target }}/*.whl
           if-no-files-found: error
+          retention-days: 1
 
       - name: Compress artifacts
         if: ${{ runner.os != 'macOS' }}
@@ -473,6 +477,7 @@ jobs:
           # prebuilt archives staged above.
           path: |
             codex-rs/dist/${{ matrix.target }}/*
+          retention-days: 1
 
   sign-macos-binaries:
     needs: build
@@ -647,6 +652,7 @@ jobs:
           name: ${{ matrix.artifact_name }}-signed-binaries
           path: signed-macos/${{ matrix.target }}/*
           if-no-files-found: error
+          retention-days: 1
 
       - name: Upload signed macOS helpers
         if: ${{ matrix.bundle == 'primary' }}
@@ -655,6 +661,7 @@ jobs:
           name: ${{ matrix.target }}-signed-resources
           path: signed-resources/${{ matrix.target }}/*
           if-no-files-found: error
+          retention-days: 1
 
       - name: Upload binary signing verification
         if: ${{ always() }}
@@ -663,6 +670,7 @@ jobs:
           name: ${{ matrix.artifact_name }}-binary-signing-verification
           path: macos-binary-signing-verification/${{ matrix.target }}/
           if-no-files-found: warn
+          retention-days: 1
 
   package-macos:
     needs: sign-macos-binaries
@@ -777,6 +785,7 @@ jobs:
           name: ${{ matrix.artifact_name }}-unsigned-dmg
           path: codex-rs/target/${{ matrix.target }}/release/codex-${{ matrix.target }}.dmg
           if-no-files-found: error
+          retention-days: 1
 
       - name: Stage macOS artifacts
         shell: bash
@@ -849,6 +858,7 @@ jobs:
           name: python-runtime-wheel-${{ matrix.target }}
           path: python-runtime-dist/${{ matrix.target }}/*.whl
           if-no-files-found: error
+          retention-days: 1
 
       - name: Compress artifacts
         shell: bash
@@ -871,6 +881,7 @@ jobs:
           name: ${{ matrix.artifact_name }}-packaged
           path: codex-rs/dist/${{ matrix.target }}/*
           if-no-files-found: error
+          retention-days: 1
 
   sign-macos-dmg:
     needs: package-macos
@@ -959,6 +970,7 @@ jobs:
           name: ${{ matrix.artifact_name }}-signed-dmg
           path: ${{ runner.temp }}/unsigned-dmg/codex-${{ matrix.target }}.dmg
           if-no-files-found: error
+          retention-days: 1
 
       - name: Upload DMG signing verification
         if: ${{ always() }}
@@ -967,6 +979,7 @@ jobs:
           name: ${{ matrix.artifact_name }}-dmg-signing-verification
           path: macos-dmg-signing-verification/${{ matrix.target }}/
           if-no-files-found: warn
+          retention-days: 1
 
   finalize-macos:
     needs:
@@ -1167,6 +1180,7 @@ jobs:
           name: ${{ matrix.artifact_name }}
           path: codex-rs/dist/${{ matrix.target }}/*
           if-no-files-found: error
+          retention-days: 1
 
   build-windows:
     needs: tag-check

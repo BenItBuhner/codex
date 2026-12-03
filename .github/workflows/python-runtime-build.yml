@@ -102,3 +102,4 @@ jobs:
           name: python-runtime-wheels
           path: dist/python-runtime/*
           if-no-files-found: error
+          retention-days: 1

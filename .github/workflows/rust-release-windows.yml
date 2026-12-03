@@ -117,6 +117,7 @@ jobs:
           name: cargo-timings-rust-release-windows-${{ matrix.target }}-${{ matrix.bundle }}
           path: ${{ env.CARGO_TARGET_DIR }}/**/cargo-timings/cargo-timing.html
           if-no-files-found: warn
+          retention-days: 1
 
       - name: Stage Windows binaries
         shell: bash
@@ -145,6 +146,7 @@ jobs:
           name: windows-binaries-${{ matrix.target }}-${{ matrix.bundle }}
           path: |
             ${{ env.CARGO_TARGET_DIR }}/${{ matrix.target }}/release/staged-${{ matrix.bundle }}/*
+          retention-days: 1
 
   build-windows-symbols:
     needs:
@@ -189,6 +191,7 @@ jobs:
           name: ${{ matrix.target }}-symbols
           path: codex-rs/symbols-dist/${{ matrix.target }}/*
           if-no-files-found: error
+          retention-days: 1
 
   build-windows:
     needs:
@@ -336,6 +339,7 @@ jobs:
           name: python-runtime-wheel-${{ matrix.target }}
           path: python-runtime-dist/${{ matrix.target }}/*.whl
           if-no-files-found: error
+          retention-days: 1
 
       - name: Compress artifacts
         shell: bash
@@ -411,3 +415,4 @@ jobs:
           name: ${{ matrix.target }}
           path: |
             codex-rs/dist/${{ matrix.target }}/*
+          retention-days: 1

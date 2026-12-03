@@ -284,6 +284,7 @@ jobs:
         with:
           name: rusty-v8-${{ needs.metadata.outputs.v8_version }}-${{ matrix.variant }}-${{ matrix.target }}
           path: dist/${{ matrix.target }}/*
+          retention-days: 1
 
   build-windows-source:
     name: Build ptrcomp-sandbox ${{ matrix.target }} from source
@@ -423,6 +424,7 @@ jobs:
         with:
           name: rusty-v8-${{ needs.metadata.outputs.v8_version }}-ptrcomp-sandbox-${{ matrix.target }}
           path: dist/${{ matrix.target }}/*
+          retention-days: 1
 
   publish-release:
     needs:
